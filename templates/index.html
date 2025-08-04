@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather App</title>
+    <style>
+        body { font-family: Arial; text-align: center; margin-top: 100px; }
+    </style>
+</head>
+<body >
+    <h1>Weather app</h1>
+
+    <form method="POST">
+        <input type="text" name="city" placeholder="enter city" required>
+        <input type="text" name="country" placeholder="enter country " required>
+        <br> <br>
+        <input type="submit" value="Get Weather">
+    </form>
+    {% if temp and city and temp %}
+        <h2>Weather in {{ city }}, {{ country }}</h2>
+        <h3>{{ temp }}°C</h3>
+        <p>{{ weather }}</p>
+     {% endif %}
+     
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    </body>
